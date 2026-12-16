@@ -2,11 +2,10 @@
 layout: default
 title: ADEPT Lab
 description: >-
-  The ADEPT Lab at Brigham Young University builds adaptive, person-centered methods for
-  sequential decision-making in messy, high-stakes settings — offline reinforcement
-  learning, irreversibility and risk, delayed and unreliable feedback, structured action
-  spaces, and clinical and scientific decision-making. Directed by Taylor W. Killian.
-  Recruiting graduate and BYU undergraduate researchers now.
+  The ADEPT Lab at Brigham Young University works on sequential decision-making
+  under uncertainty, offline reinforcement learning, irreversibility and risk,
+  delayed feedback, structured action spaces, clinical and scientific applications,
+  language model reasoning, and data curation. Directed by Taylor W. Killian.
 ---
 
 <!-- ============================================================ Hero -->
@@ -17,9 +16,9 @@ description: >-
       <h1>{{ site.title }}</h1>
 
       <p class="hero-positioning">
-        A research lab at <a href="https://byu.edu">{{ site.institution }}</a> building
-        adaptive, person-centered methods for sequential decision-making in the messy,
-        high-stakes settings where clean benchmarks run out.
+        A research lab in <a href="https://byu.edu">{{ site.institution }}</a>&rsquo;s
+        Computer Science department working on sequential decision-making under uncertainty,
+        reinforcement learning, and language model reasoning.
       </p>
 
       <p class="hero-byline">
@@ -95,12 +94,7 @@ description: >-
 <section class="section" aria-labelledby="mission-title">
   <div class="container">
     <div class="section-head">
-      {% include eyebrow.html text="About &middot; What we do" %}
-      <h2 class="section-title" id="mission-title">Methods for decisions that have to be made.</h2>
-      <p class="framing">
-        We are less interested in clean problems with benchmarks than in the sequential,
-        partially-observed ones that demand new thinking.
-      </p>
+      <h2 class="section-title" id="mission-title">What we work on</h2>
     </div>
 
     <!-- The paragraphs stop at --measure, which used to leave the right half of
@@ -109,26 +103,18 @@ description: >-
     <div class="figure-split">
       <div class="prose">
         <p class="lede">
-          ADEPT builds adaptive, person-centered methods for real-world decision-making. We
-          draw on reinforcement learning, uncertainty quantification, causal inference, and
-          large language model reasoning, and we care most about the problems that separate
-          genuine deployment from a leaderboard.
+          We develop methods for sequential decision-making in settings where standard
+          assumptions break down: partially observed states, delayed or noisy feedback,
+          confounded historical data, and actions that cannot be undone. Our work draws on
+          reinforcement learning, uncertainty quantification, causal inference, and language
+          model reasoning.
         </p>
 
         <p>
-          Those problems have a family resemblance. The state is only partially observed. The
-          feedback that tells you whether a choice was good arrives late, or noisily, or not
-          at all. The data was collected by someone else, for reasons you cannot fully
-          reconstruct, which means it is confounded in ways no amount of fitting will undo.
-          And some mistakes cannot be walked back. Acting well under that much genuine
-          uncertainty is a methodological question, not an engineering detail.
-        </p>
-
-        <p>
-          Our work is grounded in clinical decision-making, where adaptive, context-sensitive
-          choices have direct consequences for patients, and extends to scientific discovery.
-          We are pragmatic by design: the aim is methods that researchers and practitioners
-          can actually pick up and use.
+          Much of this is motivated by clinical care and scientific experimentation,
+          alongside recent work on sample-efficient reasoning and training-data curation for
+          language models. Across all of it, we want methods that hold up outside clean
+          testbeds and are practical for other researchers and practitioners to use.
         </p>
       </div>
 
@@ -137,59 +123,14 @@ description: >-
   </div>
 </section>
 
-<!-- ============================================================ At a glance -->
-<section class="section section-tinted" aria-labelledby="glance-title">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="eyebrow" id="glance-title">
-        <span class="eyebrow-tri" aria-hidden="true">&#9650;</span>Lab &middot; At a glance
-      </h2>
-    </div>
-
-    <div class="stat-row">
-      <div class="stat">
-        <p class="stat-figure">5</p>
-        <p class="stat-label">Research areas</p>
-        <p class="stat-note">
-          Five connected threads, running from offline reinforcement learning to the
-          clinical and scientific settings.
-        </p>
-      </div>
-
-      <div class="stat">
-        <p class="stat-figure">2026</p>
-        <p class="stat-label">Lab launched</p>
-        <p class="stat-note">
-          ADEPT opened in August 2026 within the
-          <a href="https://cs.byu.edu">BYU Department of Computer Science</a>
-        </p>
-      </div>
-
-      <div class="stat">
-        <p class="stat-figure">Open</p>
-        <p class="stat-label">Recruiting now</p>
-        <p class="stat-note">
-          Graduate and BYU undergraduate researchers are being recruited for the lab&rsquo;s
-          first cohort.
-        </p>
-      </div>
-    </div>
-
-    <p class="stat-footnote">
-      Counts of students, publications, and funding will appear here as the lab accrues
-      them.
-    </p>
-  </div>
-</section>
-
 <!-- ============================================================ Research -->
 {%- assign areas = site.research | sort: "order" -%}
 {%- if areas.size > 0 %}
-<section class="section" aria-labelledby="research-title">
+<section class="section section-tinted" aria-labelledby="research-title">
   <div class="container">
     <div class="section-head">
       <h2 class="eyebrow" id="research-title">
-        <span class="eyebrow-tri" aria-hidden="true">&#9650;</span>Research &middot; Areas
+        <span class="eyebrow-tri" aria-hidden="true">&#9650;</span>Research areas
       </h2>
     </div>
 
@@ -198,7 +139,7 @@ description: >-
       <div class="carousel-viewport" data-carousel-viewport tabindex="0">
         <div class="carousel-track" data-carousel-track>
           {%- for item in areas %}
-          <article class="tile">
+          <article class="tile tile-linked">
             <h3 class="tile-title">
               <a href="{{ item.url | relative_url }}">{% if item.card_title %}{{ item.card_title }}{% else %}{{ item.title }}{% endif %}</a>
             </h3>
@@ -235,7 +176,9 @@ description: >-
       </div>
     </div>
 
-    <a class="more-link" href="{{ '/research/' | relative_url }}">All research areas</a>
+    <div class="section-foot">
+      <a class="more-link" href="{{ '/research/' | relative_url }}">All research areas</a>
+    </div>
   </div>
 </section>
 {%- endif %}
@@ -249,7 +192,6 @@ description: >-
     <div class="people-split">
       <div class="people-split-pi">
         <div class="people-split-head">
-          {% include eyebrow.html text="People &middot; Principal investigator" %}
           <h2 class="section-title">Principal Investigator</h2>
         </div>
 
@@ -260,7 +202,6 @@ description: >-
 
       <div class="people-split-students">
         <div class="people-split-head">
-          {% include eyebrow.html text="People &middot; Current students" %}
           <h2 class="section-title">Current Students</h2>
         </div>
 
@@ -268,12 +209,9 @@ description: >-
       </div>
     </div>
 
-    <!-- Unconditional, unlike /people/, where it is only the empty state: the
-         homepage should carry the openings whether or not there are students to
-         show, and the carousel above renders nothing when there are none. -->
-    {% include open-positions.html %}
-
-    <a class="more-link" href="{{ '/people/' | relative_url }}">Full ADEPT Roster (past and present)</a>
+    <div class="section-foot">
+      <a class="more-link" href="{{ '/people/' | relative_url }}">Full ADEPT roster</a>
+    </div>
   </div>
 </section>
 
@@ -288,7 +226,7 @@ description: >-
   <div class="container">
     <div class="section-head">
       <h2 class="eyebrow" id="publications-title">
-        <span class="eyebrow-tri" aria-hidden="true">&#9650;</span>Publications &middot; Featured
+        <span class="eyebrow-tri" aria-hidden="true">&#9650;</span>Featured publications
       </h2>
     </div>
 
@@ -297,7 +235,9 @@ description: >-
          description paragraphs, which is what keeps this list short. -->
     {% include publications-list.html featured_only=true compact=true %}
 
-    <a class="more-link" href="{{ '/publications/' | relative_url }}">All publications</a>
+    <div class="section-foot">
+      <a class="more-link" href="{{ '/publications/' | relative_url }}">All publications</a>
+    </div>
   </div>
 </section>
 {%- endif %}
@@ -307,56 +247,22 @@ description: >-
 <section class="section" aria-labelledby="news-title">
   <div class="container">
     <div class="section-head">
-      {% include eyebrow.html text="Lab &middot; Recent news" %}
-      <h2 class="section-title" id="news-title">What has been happening</h2>
+      <h2 class="section-title" id="news-title">Recent news</h2>
     </div>
 
     <!-- Same include as /news/, so the five shown here and the full archive
          cannot drift apart. -->
     {% include news-list.html limit=5 %}
 
-    <a class="more-link" href="{{ '/news/' | relative_url }}">All news</a>
+    <div class="section-foot">
+      <a class="more-link" href="{{ '/news/' | relative_url }}">All news</a>
+    </div>
   </div>
 </section>
 {%- endif %}
 
 <!-- ============================================================ Recruiting -->
 {% include recruiting.html %}
-
-<!-- ============================================================ Contact -->
-<section class="section section-tight" aria-labelledby="contact-title">
-  <div class="container">
-    <div class="section-head">
-      {% include eyebrow.html text="Contact &middot; Reach us" %}
-      <h2 class="section-title" id="contact-title">Get in touch</h2>
-      <p class="framing">
-        A short, specific email is always better than a long, general one.
-      </p>
-    </div>
-
-    <div class="contact-grid">
-      <div class="contact-item">
-        <p class="contact-label">Email</p>
-        <p class="contact-value"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-      </div>
-
-      <div class="contact-item">
-        <p class="contact-label">Where we are</p>
-        <p class="contact-value">
-          <a href="https://byu.edu">{{ site.institution }}</a><br>
-          {{ site.location }}
-        </p>
-      </div>
-
-      <div class="contact-item">
-        <p class="contact-label">Code and notes</p>
-        <p class="contact-value">
-          <a href="https://github.com/{{ site.github_org }}">github.com/{{ site.github_org }}</a>
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- Paging for the research carousel. The track scrolls and snaps without it. -->
 <script src="{{ '/assets/js/carousel.js' | relative_url }}" defer></script>

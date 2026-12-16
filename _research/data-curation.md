@@ -2,10 +2,10 @@
 title: Data curation
 card_title: Data curation
 eyebrow: Research &middot; Data curation
-framing: Choosing the training examples that make a model learn the right things.
+framing: Selecting training data and reasoning trajectories for efficient mid-training.
 summary: >-
-  Data selection and trajectory curation for efficient mid-training, where
-  coverage and learnability matter as much as example quality.
+  Learnability-aware data and trajectory selection for budgeted mid-training
+  and reasoning distillation.
 order: 7
 tags:
   - LLMs
@@ -15,25 +15,17 @@ tags:
 
 ## Overview
 
-The examples used during mid-training determine which capabilities a model can acquire and how
-efficiently it acquires them. Data curation is therefore more than filtering for surface quality:
-it is a sequential selection problem over a limited training budget, where the value of an
-example depends on the current student, the examples already selected, and the coverage still
-missing from the training distribution.
+The examples a model sees during mid-training and supervised fine-tuning heavily shape what it learns and how much compute it takes. Simple surface-quality filters miss an important part of the picture: whether an example is useful depends on the current student model, what has already been selected, and which skills are still underrepresented under a fixed budget.
 
 ## Themes
 
-- **Learnability-aware selection** — prefer examples that measurably reduce the student's loss,
-  rather than assuming teacher confidence or answer quality predicts training value
-- **Coverage and diversity** — balance high-value examples against redundant data so a curated set
-  spans the behaviors the student needs to acquire
-- **Trajectory and trace curation** — select complete reasoning traces and weight them according
-  to the learning signal they provide
-- **Budgeted mid-training** — allocate a fixed compute and data budget where it changes the model
-  most, while keeping the selection procedure practical at scale
+- **Learnability-aware selection.** Selecting examples that measurably reduce the student's loss, rather than relying only on teacher confidence or heuristic quality scores ([LARK](https://arxiv.org/abs/2605.30651)).
+- **Coverage and diversity.** Balancing high-value examples against redundancy so a curated dataset spans the behaviors the student actually needs.
+- **Trajectory curation.** Selecting and weighting full reasoning traces based on the training signal they provide.
+- **Budgeted mid-training.** Keeping selection practical at scale while putting limited data and compute where they move the model most.
 
 ## Open questions
 
-- How to estimate an example's marginal learning value without repeatedly training the model
-- How to define coverage for reasoning behaviors that are difficult to label directly
-- When curation should optimize immediate loss reduction versus durable generalization
+- How can we estimate an example's marginal learning value without repeatedly retraining the model?
+- How should we define and measure coverage for reasoning behaviors that are hard to label directly?
+- When does optimizing for immediate loss reduction diverge from durable generalization?

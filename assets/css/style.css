@@ -163,6 +163,16 @@ b {
   max-width: var(--maxw-narrow);
 }
 
+/* Narrow reading column that stays left-aligned inside .container, matching
+   the page header and navbar rail on subpages. */
+.content-narrow {
+  max-width: var(--maxw-narrow);
+}
+
+.section-foot {
+  margin-top: 2rem;
+}
+
 .section {
   padding: 4.5rem 0;
 }
@@ -432,6 +442,11 @@ p:last-child {
 .more-link:hover {
   color: var(--navy);
   border-bottom-color: var(--navy);
+}
+
+.carousel + .more-link,
+.pub-year + .more-link {
+  margin-top: 2rem;
 }
 
 /* === The mark === */
@@ -735,6 +750,7 @@ p:last-child {
 }
 
 .tile {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 1.75rem 1.625rem;
@@ -743,6 +759,17 @@ p:last-child {
   border-radius: var(--radius);
   border-top: 3px solid var(--slate);
   transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.tile-linked {
+  cursor: pointer;
+}
+
+.tile-linked .tile-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .tile:hover {
@@ -1013,17 +1040,19 @@ p:last-child {
    that opens under a short figure is halved and split either side of it. */
 .figure-frame {
   display: flex;
-  align-items: center;
-  aspect-ratio: 1483 / 1103;
+  align-items: flex-start;
+  aspect-ratio: 16 / 10;
 }
 
 /* width/height in _data/research_figures.yml give the ratio and reserve the
-   space before the image arrives, so nothing shifts on load. max-height and
-   contain only catch the tallest entry, whose natural height lands a fraction
-   of a pixel over the frame once the border is counted. */
+   space before the image arrives, so nothing shifts on load. Top-aligning
+   inside a 16:10 frame anchors wide figures flush with the opening line of
+   prose while keeping taller plots contained without cropping. */
 .figure-slide img {
   display: block;
-  width: 100%;
+  width: auto;
+  height: auto;
+  max-width: 100%;
   max-height: 100%;
   object-fit: contain;
   background-color: var(--off-white);
@@ -1692,11 +1721,17 @@ p:last-child {
   background-color: var(--navy);
   color: var(--slate-pale);
   padding: 4.5rem 0;
+  border-bottom: 1px solid var(--rule-on-navy);
 }
 
 .recruit h2 {
   color: var(--white);
   max-width: 30ch;
+}
+
+.recruit .lede {
+  margin-top: 1rem;
+  color: var(--slate-paler);
 }
 
 .recruit-grid {

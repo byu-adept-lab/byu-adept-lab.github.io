@@ -3,14 +3,13 @@ layout: page
 permalink: /research/
 title: Research
 description: >-
-  The ADEPT Lab works on sequential decision-making where the usual assumptions fail —
-  offline reinforcement learning, irreversibility and risk, delayed and unreliable
-  feedback, structured action spaces, and clinical and scientific decision-making.
-eyebrow: Research &middot; Overview
+  Research areas in the ADEPT Lab at Brigham Young University: offline reinforcement
+  learning, irreversibility and risk, delayed and unreliable feedback, structured action
+  spaces, clinical and scientific decision-making, language model reasoning, and data
+  curation.
 lede: >-
-  We build adaptive, person-centered methods for decision-making in messy, high-stakes
-  settings, drawing on reinforcement learning, uncertainty quantification, causal
-  inference, and language model reasoning.
+  Methods for sequential decision-making under uncertainty, reinforcement learning,
+  and language model reasoning.
 ---
 
 <div class="section">
@@ -21,19 +20,10 @@ lede: >-
     <div class="figure-split">
       <div class="prose">
         <p>
-          Most reinforcement learning results are reported on problems that were built to be
-          measurable: the state is observed, the reward arrives on the next step, the data was
-          collected by the agent being trained, and a bad action costs you nothing but a reset.
-          Real decisions are not like that. The settings we care about are partially observed
-          and confounded, the consequence of a choice can arrive weeks after the choice, the
-          data was collected by somebody else for reasons you cannot fully reconstruct, and
-          some actions cannot be taken back.
-        </p>
-        <p>
-          Each area below is a distinct methodological thread, but they share a
-          commitment: we are less interested in clean problems with established benchmarks than
-          in the contextual, sequential, partially observed problems that demand new thinking,
-          and in methods that researchers and practitioners can actually use.
+          Standard reinforcement learning benchmarks usually assume full observability,
+          immediate reward, online exploration, and reversible actions. Our research focuses
+          on settings where several of those assumptions fail at once, from clinical care and
+          scientific experimentation to reasoning and mid-training in language models.
         </p>
       </div>
 
@@ -45,7 +35,7 @@ lede: >-
 <div class="section section-tinted">
   <div class="container">
     <div class="section-head">
-      <h2 class="eyebrow"><span class="eyebrow-tri" aria-hidden="true">&#9650;</span>Research &middot; Areas</h2>
+      <h2 class="eyebrow"><span class="eyebrow-tri" aria-hidden="true">&#9650;</span>Research areas</h2>
     </div>
 
     {%- assign areas = site.research | sort: "order" %}
@@ -55,18 +45,15 @@ lede: >-
       <div class="carousel-viewport" data-carousel-viewport tabindex="0">
         <div class="carousel-track" data-carousel-track>
           {%- for item in areas %}
-          <article class="tile">
+          <article class="tile tile-linked">
             <h3 class="tile-title">
               <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
             </h3>
-            {%- if item.framing %}
-            <p class="framing">{{ item.framing }}</p>
-            {%- endif %}
             {%- if item.summary %}
             <p class="tile-body">{{ item.summary }}</p>
             {%- endif %}
             {%- if item.tags and item.tags.size > 0 %}
-            <ul class="chip-row" aria-label="Topics in {{ item.title | strip_html }}">
+            <ul class="chip-row tile-foot" aria-label="Topics in {{ item.title | strip_html }}">
               {%- for tag in item.tags -%}
                 {%- assign tag_key = tag | downcase -%}
                 {%- assign accent = site.data.tags[tag_key] -%}
@@ -74,11 +61,6 @@ lede: >-
               {%- endfor -%}
             </ul>
             {%- endif %}
-            <div class="tile-foot">
-              <a class="more-link" href="{{ item.url | relative_url }}">
-                Read more<span class="visually-hidden"> about {{ item.title | strip_html }}</span>
-              </a>
-            </div>
           </article>
           {%- endfor %}
         </div>

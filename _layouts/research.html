@@ -3,14 +3,14 @@ layout: default
 ---
 <header class="page-head">
   <div class="container">
-    {% include eyebrow.html text=page.eyebrow %}
+    {% include eyebrow.html text="Research" %}
     <h1>{{ page.title }}</h1>
     {%- if page.framing %}<p class="framing">{{ page.framing }}</p>{% endif %}
   </div>
 </header>
 
 <div class="section">
-  <div class="container container-narrow">
+  <div class="container">
     <div class="prose">
       {{ content }}
     </div>
@@ -25,7 +25,7 @@ layout: default
     </ul>
     {%- endif %}
 
-    <div class="content-foot">
+    <div class="content-foot content-narrow">
       <a class="more-link" href="{{ '/research/' | relative_url }}">All research areas</a>
     </div>
   </div>
@@ -48,9 +48,9 @@ layout: default
   {%- endfor -%}
 {%- endfor %}
 <div class="section section-tight section-tinted">
-  <div class="container container-narrow">
-    {% include eyebrow.html text="Publications" %}
-    <h2 style="margin-bottom: 2.25rem;">Related papers</h2>
+  <div class="container">
+    <div class="content-narrow">
+      <h2 style="margin-bottom: 2.25rem;">Related papers</h2>
 
     {%- if area_match_count > 0 %}
     {%- for year_group in site.data.publications %}
@@ -91,5 +91,6 @@ layout: default
     <p style="margin-top: 2.25rem;">
       <a class="more-link" href="{{ '/publications/' | relative_url }}">All publications</a>
     </p>
+    </div>
   </div>
 </div>

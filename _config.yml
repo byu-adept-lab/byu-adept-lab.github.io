@@ -1,10 +1,10 @@
 title: ADEPT Lab
 tagline: Adaptive · Decision-making · Exploration · Practical Thinking
 description: >-
-  The ADEPT Lab at Brigham Young University builds adaptive, person-centered methods for
-  sequential decision-making in messy, high-stakes settings — offline reinforcement
-  learning, irreversibility and risk, delayed feedback, structured action spaces, and
-  clinical and scientific decision-making.
+  The ADEPT Lab at Brigham Young University works on sequential decision-making
+  under uncertainty, offline reinforcement learning, irreversibility and risk,
+  delayed feedback, structured action spaces, clinical and scientific applications,
+  language model reasoning, and data curation.
 url: "https://adept-lab.cs.byu.edu/"
 baseurl: ""
 lang: en
