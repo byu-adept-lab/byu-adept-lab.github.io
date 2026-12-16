@@ -36,14 +36,18 @@
           url: "https://arxiv.org/abs/2611.35245"
 
     - title: "Recovering Reliable Supervision via Critique-Guided On-Policy Distillation"
-      authors: "Kaixiang Zhao, <strong>Tianrun Yu</strong>, Shangzhe Li, Yuxiao Yang, Amanda Hughes, Weitong Zhang, <strong>Taylor W. Killian</strong>"
+      authors: "<strong>Kaixiang Zhao</strong>, <strong>Tianrun Yu</strong>, Shangzhe Li, Yuxiao Yang, Amanda Hughes, Weitong Zhang, <strong>Taylor W. Killian</strong>"
       venue: "arXiv pre-print"
       description: "CriticOPD uses a teacher's critique of student errors to restore recoverability in on-policy distillation, improving reasoning performance across two Qwen3 students and six mathematical reasoning benchmarks."
       featured: false
       areas: [llm-reasoning]
       links:
+        - text: "Website"
+          url: "https://kzhao5.github.io/CriticOPD-website/"
         - text: "Paper"
           url: "https://arxiv.org/abs/2610.20572"
+        - text: "Code"
+          url: "https://github.com/kzhao5/CriticOPD"
 
     - title: "REVO: Rollout-Efficient Off-Policy Distillation via Variance-Guided Reuse"
       authors: "Yuxiao Yang, Shangzhe Li, <strong>Tianrun Yu</strong>, <strong>Kaixiang Zhao</strong>, <strong>Taylor W. Killian</strong>, Weitong Zhang"
@@ -133,12 +137,6 @@
         - text: "Paper"
           url: "https://arxiv.org/abs/2603.12151"
 
-    - title: "From Reasoning Traces to Reusable Modules: Reinforcement Learning for Compositional Generalization in Language Model Reasoning"
-      authors: "Lingjing Kong, Xin Liu, Guangyi Chen, Martin Q. Ma, Xiangchen Song, Yuekai Sun, Mikhail Yurochkin, <strong>Taylor W. Killian</strong>, Ruslan Salakhutdinov, Kun Zhang, Eric P. Xing, Zhengzhong Liu"
-      venue: "ICML 2026"
-      description: "RL lets language models achieve compositional generalization by extracting and recombining reusable atomic modules from reasoning traces. RL's exploratory nature supplies the coverage needed to identify the latent structure, and training on compound traces generalizes better than training on isolated modules."
-      featured: false
-
     - title: "Behavior Cue Reasoning: Monitorable Reasoning Improves Efficiency and Safety through Oversight"
       authors: "Christopher Z. Cui, <strong>Taylor W. Killian</strong>, Prithviraj Ammanabrolu"
       venue: "arXiv pre-print"
@@ -148,18 +146,7 @@
         - text: "Paper"
           url: "https://arxiv.org/abs/2605.07021"
         - text: "Code"
-          url: "https://github.com/christopherzc/behavior-cues"
-
-    - title: "Efficient Agentic Reasoning Through Self-Regulated Simulative Planning"
-      authors: "Mingkai Deng, Jinyu Hou, Lara Sá Neves, Varad Pimpalkhute, <strong>Taylor W. Killian</strong>, Zhengzhong Liu, Eric P. Xing"
-      venue: "arXiv pre-print"
-      description: "SR²AM splits agent decision-making into simulative reasoning over a world model, self-regulation that decides when planning is worth it, and reactive execution. Planning only when necessary matches much larger models while using 25.8–95.3% fewer reasoning tokens."
-      featured: false
-      links:
-        - text: "Paper"
-          url: "https://arxiv.org/abs/2605.22138"
-        - text: "Code"
-          url: "https://github.com/sailing-lab/sr2am"
+          url: "https://github.com/pearls-lab/behavior-cues"
 
 - year: 2025
   papers:
@@ -203,24 +190,8 @@
           url: "https://github.com/LLM360/Reasoning360"
         - text: "Data"
           url: "https://huggingface.co/datasets/LLM360/guru-RL-92k"
-
-    - title: "Robust Autonomy Emerges from Self-Play"
-      authors: "Marco Cusumano-Towner, David Hafner, Alex Hertzberg, Brody Huval, Aleksei Petrenko, Eugene Vinitsky, Erik Wijmans, <strong>Taylor W. Killian</strong>, Stuart Bowers, Ozan Sener, Philipp Krähenbühl, Vladlen Koltun"
-      venue: "ICML 2025"
-      description: "A robust simulated driving agent trained by self-play at massive scale, in a simulator built for extensive parallelism so each agent's physical and behavioral characteristics could be aggressively randomized."
-      featured: false
-      links:
-        - text: "Paper"
-          url: "https://arxiv.org/abs/2502.03349"
-
-    - title: "Concise Reasoning in the Lens of Lagrangian Optimization"
-      authors: "Chengqian Gao, Haonan Li, <strong>Taylor W. Killian</strong>, Jianshu She, Renxi Wang, Liqun Ma, Zhoujun Cheng, Shibo Hao, Zhiqiang Xu"
-      venue: "arXiv pre-print"
-      description: "PALU treats concision as an explicit trade-off between output length and accuracy, cutting response length by 65% while improving performance across domains and model scales."
-      featured: false
-      links:
-        - text: "Paper"
-          url: "https://arxiv.org/abs/2510.10168"
+        - text: "Models"
+          url: "https://huggingface.co/collections/LLM360/guru-683e378108f197769265bf01"
 
 - year: 2024
   papers:
