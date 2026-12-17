@@ -10,6 +10,9 @@
 # with the relative_url filter, which data files do not run through Liquid.
 # _includes/news-list.html adds the baseurl to those paths as it renders them.
 
+- date: 2026-12-17
+  text: 'Two papers accepted to ICLR! <a href="https://arxiv.org/abs/2605.07021">Behavior Cues</a> and <a href="https://arxiv.org/abs/2609.37500">REVO</a>!'
+
 - date: 2026-09-24
   text: '<a href="https://arxiv.org/abs/2605.30651">LARK</a>, an approach for active data selection in SFT, was accepted to NeurIPS 2026! Congratulations to <a href="https://tianrun-yu.github.io/">Tianrun Yu</a> and <a href="https://kzhao5.github.io/">Kaixiang Zhao</a>!'
 

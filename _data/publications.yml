@@ -23,6 +23,32 @@
 # `authors` is rendered as HTML, which is why <strong> works. PDFs hosted on
 # the PI's site must use absolute URLs — they are not files on this site.
 
+- year: 2027
+  papers:
+    - title: "Behavior Cue Reasoning: Monitorable Reasoning Improves Efficiency and Safety through Oversight"
+      authors: "Christopher Z. Cui, <strong>Taylor W. Killian</strong>, Prithviraj Ammanabrolu"
+      venue: "ICLR 2027"
+      description: "Training language models to emit special tokens before specific behaviors makes their reasoning legible enough to supervise. Weak monitors prune up to 50% of wasted reasoning tokens, and in safety-constrained environments the approach recovers safe actions from 80% of otherwise-failing traces."
+      featured: true
+      areas: [llm-reasoning]
+      links:
+        - text: "Paper"
+          url: "https://arxiv.org/abs/2605.07021"
+        - text: "Code"
+          url: "https://github.com/pearls-lab/behavior-cues"
+
+    - title: "REVO: Rollout-Efficient Off-Policy Distillation via Variance-Guided Reuse"
+      authors: "Yuxiao Yang, Shangzhe Li, <strong>Tianrun Yu</strong>, <strong>Kaixiang Zhao</strong>, <strong>Taylor W. Killian</strong>, Weitong Zhang"
+      venue: "ICLR 2027"
+      description: "REVO makes on-policy distillation more rollout-efficient by reusing student trajectories for multiple learner updates, correcting the resulting policy mismatch with stabilized prefix weighting, one-step resampling, and variance-guided token selection."
+      featured: false
+      areas: [llm-reasoning]
+      links:
+        - text: "Paper"
+          url: "https://arxiv.org/abs/2609.37500"
+        - text: "Code"
+          url: "https://github.com/UNCSciML/REVO"
+
 - year: 2026
   papers:
     - title: "Inference-Time Weak-to-Strong Transfer for Efficient Distillation"
@@ -48,18 +74,6 @@
           url: "https://arxiv.org/abs/2610.20572"
         - text: "Code"
           url: "https://github.com/kzhao5/CriticOPD"
-
-    - title: "REVO: Rollout-Efficient Off-Policy Distillation via Variance-Guided Reuse"
-      authors: "Yuxiao Yang, Shangzhe Li, <strong>Tianrun Yu</strong>, <strong>Kaixiang Zhao</strong>, <strong>Taylor W. Killian</strong>, Weitong Zhang"
-      venue: "arXiv pre-print"
-      description: "REVO makes on-policy distillation more rollout-efficient by reusing student trajectories for multiple learner updates, correcting the resulting policy mismatch with stabilized prefix weighting, one-step resampling, and variance-guided token selection."
-      featured: false
-      areas: [llm-reasoning]
-      links:
-        - text: "Paper"
-          url: "https://arxiv.org/abs/2609.37500"
-        - text: "Code"
-          url: "https://github.com/UNCSciML/REVO"
 
     - title: "An RL View of OPD: Least Square Policy Distillation for Sample-Efficient LLM Reasoning"
       authors: "Shangzhe Li, Yuxiao Yang, <strong>Tianrun Yu</strong>, <strong>Kaixiang Zhao</strong>, Xiaoyun Wang, <strong>Taylor W. Killian</strong>, Weitong Zhang"
@@ -136,17 +150,6 @@
           url: "https://compute-optimal-rl-llm-scaling.github.io/"
         - text: "Paper"
           url: "https://arxiv.org/abs/2603.12151"
-
-    - title: "Behavior Cue Reasoning: Monitorable Reasoning Improves Efficiency and Safety through Oversight"
-      authors: "Christopher Z. Cui, <strong>Taylor W. Killian</strong>, Prithviraj Ammanabrolu"
-      venue: "arXiv pre-print"
-      description: "Training language models to emit special tokens before specific behaviors makes their reasoning legible enough to supervise. Weak monitors prune up to 50% of wasted reasoning tokens, and in safety-constrained environments the approach recovers safe actions from 80% of otherwise-failing traces."
-      featured: false
-      links:
-        - text: "Paper"
-          url: "https://arxiv.org/abs/2605.07021"
-        - text: "Code"
-          url: "https://github.com/pearls-lab/behavior-cues"
 
 - year: 2025
   papers:
